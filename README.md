@@ -18,6 +18,7 @@ One model forward then rebuilds the exact answer. Open <a href="demo/scaffold_de
 - [Background](#background)
 - [Key findings](#key-findings)
 - [What this does *not* show](#what-this-does-not-show)
+- [Outlook](#outlook)
 - [Repository layout](#repository-layout)
 - [Verify the numbers](#verify-the-numbers)
 - [Further reading](#further-reading)
@@ -146,6 +147,47 @@ More detail, including how the model's predictions depend on each other and ever
 - **No learned scaffold selector yet.** An earlier selector (on Native600) scored *below* plain 4-round decoding.
 
 Full list: [docs/limitations.md](docs/limitations.md).
+
+## Outlook
+
+The results above separate two problems: *which* few tokens unlock parallel completion, and *how* to get a model to produce them without the answer. Both are open.
+
+### Finding scaffolds efficiently
+
+**For training.** Our deletion search needs the reference answer and many forwards per problem, which is fine offline but expensive to scale. Cheaper routes:
+- **Use the structure we found.** Fourteen random *plan* tokens (city names and digits) work almost as well as a searched scaffold (148/150, finding 5), so task-aware heuristics may replace most of the search.
+- **Amortize the search.** Train a scorer to predict a token's deletion value from one forward's confidences and gold probabilities, then delete in large batches.
+- **Reveal adaptively during training.** In the spirit of the glancing language model [1], reveal the reference tokens the model currently gets wrong, so supervision concentrates on the tokens that matter.
+
+**During decoding.** Here the answer is unknown. Our results show both the positions and the values must be right: with the model's own predictions as anchors, one-forward success falls from 20–22/24 to 10–15/24 (finding 6). Promising directions:
+- **Learned planners and unmasking policies** that choose positions separately from the denoiser that fills them: P2 [2], DDPD [3], and RL-trained unmasking policies [4]. Choosing the order adaptively can lift a masked diffusion model from under 7% to about 90% on Sudoku [5].
+- **Predict anchors explicitly.** The Anchored Diffusion LM [6] trains a network to predict important tokens first. Our plan-hint results (finding 7) suggest the anchors should be the *plan* (which city, how many days), produced first in a short phase and then expanded, much like Skeleton-of-Thought [7] does for autoregressive models.
+- **Verify before committing.** Scaffold values that are wrong are the main failure, so a cheap check on the first few tokens (remasking as in ReMDM [8] or P2 [2], or an agreement test) may matter more than a better ordering.
+
+### Adapting the model, schedule and selector to exploit early tokens
+
+The goal: commit a few tokens early, then let everything else be filled in parallel.
+- **Model.** Scaffold-weighted training helped, but a uniform all-MASK control recovered most of the gain (finding 3). Objectives that explicitly train "given a small, correct scaffold, complete everything in one pass" may do better if the scaffold is the model's *own* likely first commit rather than a gold one. Certainty-forcing distillation [9] pushes masked positions toward confident, parallel predictions, and could be targeted at the post-scaffold state.
+- **Schedule.** Committing 14 tokens first helps at 2 rounds but hurts at 8 (finding 4). The schedule should adapt: commit a small, high-value set, then switch to aggressive parallel commitment once predictions become independent. Confidence-threshold decoding [10] and our dependence measurements ([results §8](docs/results.md#8-how-strongly-do-predictions-depend-on-each-other)) give a natural switch signal. Modelling inter-token dependence directly [11] is another route.
+- **Selector.** An early imitation-learned gate underperformed plain decoding ([results §9](docs/results.md#9-negative-result-an-early-learned-selector)). A selector trained jointly with the model, or by RL against the final grader [4], is the obvious next attempt. The cross-model results (finding 8) suggest it should be trained per model, because a scaffold that one model completes perfectly is only partly useful to another.
+- **Longer outputs.** Blockwise generation [12] may keep the scaffold idea practical when one canvas is too long to place in one pass; most remaining errors are alignment shifts (finding 7).
+
+### References
+
+1. Qian et al. *Glancing Transformer for Non-Autoregressive Neural Machine Translation.* ACL 2021. [arXiv:2008.07905](https://arxiv.org/abs/2008.07905)
+2. Peng et al. *Path Planning for Masked Diffusion Model Sampling.* 2025. [arXiv:2502.03540](https://arxiv.org/abs/2502.03540)
+3. Liu et al. *Think While You Generate: Discrete Diffusion with Planned Denoising.* ICLR 2025. [arXiv:2410.06264](https://arxiv.org/abs/2410.06264)
+4. Jazbec, Olausson et al. *Learning Unmasking Policies for Diffusion Language Models.* 2025. [arXiv:2512.09106](https://arxiv.org/abs/2512.09106)
+5. Kim et al. *Train for the Worst, Plan for the Best: Understanding Token Ordering in Masked Diffusions.* ICML 2025. [arXiv:2502.06768](https://arxiv.org/abs/2502.06768)
+6. Rout, Caramanis, Shakkottai. *Anchored Diffusion Language Model.* NeurIPS 2025. [arXiv:2505.18456](https://arxiv.org/abs/2505.18456)
+7. Ning et al. *Skeleton-of-Thought: Prompting LLMs for Efficient Parallel Generation.* ICLR 2024. [arXiv:2307.15337](https://arxiv.org/abs/2307.15337)
+8. Wang et al. *Remasking Discrete Diffusion Models with Inference-Time Scaling.* NeurIPS 2025. [arXiv:2503.00307](https://arxiv.org/abs/2503.00307)
+9. Chen et al. *dParallel: Learnable Parallel Decoding for dLLMs.* 2025. [arXiv:2509.26488](https://arxiv.org/abs/2509.26488)
+10. Wu et al. *Fast-dLLM: Training-free Acceleration of Diffusion LLM by Enabling KV Cache and Parallel Decoding.* 2025. [arXiv:2505.22618](https://arxiv.org/abs/2505.22618)
+11. Liu et al. *Discrete Copula Diffusion.* 2024. [arXiv:2410.01949](https://arxiv.org/abs/2410.01949)
+12. Arriola et al. *Block Diffusion: Interpolating Between Autoregressive and Diffusion Language Models.* ICLR 2025. [arXiv:2503.09573](https://arxiv.org/abs/2503.09573)
+
+Related background: Mask-Predict [(Ghazvininejad et al., 2019)](https://arxiv.org/abs/1904.09324) introduced iterative confidence-based parallel decoding for masked models.
 
 ## Repository layout
 
