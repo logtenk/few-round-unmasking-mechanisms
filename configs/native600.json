@@ -1,0 +1,88 @@
+{
+  "name": "llada-trip-native-sft-1",
+  "base_model": "GSAI-ML/LLaDA-8B-Instruct",
+  "base_revision": "08b83a6feb34df1a6011b80c3c00c7563e963b07",
+  "seed": 2026110711,
+  "mask_seed": 2026110712,
+  "canvas": 256,
+  "mask_token_id": 126336,
+  "eos_token_id": 126081,
+  "eot_token_id": 126348,
+  "stop_token_ids": [
+    126081,
+    126348
+  ],
+  "policy_banned_token_ids": [
+    126336
+  ],
+  "content_banned_token_ids": [
+    126336,
+    126081,
+    126348
+  ],
+  "batch_size": 2,
+  "inference_batch_size": 2,
+  "temperature": 1.0,
+  "loss_temperature": 1.0,
+  "cache_hidden_states": false,
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "target_block_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "attn_out",
+    "ff_proj",
+    "up_proj",
+    "ff_out"
+  ],
+  "trainable_parameters": 41943040,
+  "learning_rate": 2e-05,
+  "weight_decay": 0.01,
+  "gradient_clip": 1.0,
+  "max_updates": 600,
+  "effective_batch_size": 8,
+  "microbatch_size": 1,
+  "warmup_updates": 30,
+  "checkpoint_every_updates": 25,
+  "validation_updates": [
+    0,
+    200,
+    400,
+    600
+  ],
+  "mask_epsilon": 0.001,
+  "mask_mixture": {
+    "native": 0.7,
+    "sparse": 0.2,
+    "allmask": 0.1
+  },
+  "sparse_visible_counts": [
+    1,
+    14
+  ],
+  "source_dataset": "llada-trip-corrected-corpus-1",
+  "validation_panel_per_city": 10,
+  "native_options": [
+    {
+      "name": "global18",
+      "rounds": 18,
+      "block_length": 256
+    },
+    {
+      "name": "global64",
+      "rounds": 64,
+      "block_length": 256
+    },
+    {
+      "name": "block32_64",
+      "rounds": 64,
+      "block_length": 32
+    }
+  ],
+  "checkpoint_selection": "Choose best 64-round decoder per checkpoint on 30 validation cases; shortlist top two distinct checkpoints (including update0); full150 published macro accuracy, then fixed-panel content NLL, then earlier update. Evaluate selected checkpoint global18 on full150.",
+  "objective": "70% official native denoising sum CE/(256*p); 20% EOS-free sparse mean masked CE; 10% allMASK mean CE. T1, same-position, no prompt loss, EOS padding.",
+  "separate_preflight": false,
+  "official_test_performed": false
+}

@@ -1,0 +1,92 @@
+{
+  "name": "llada-trip-scaffold-token-content-265-600-seeda-1",
+  "base_model": "GSAI-ML/LLaDA-8B-Instruct",
+  "base_revision": "08b83a6feb34df1a6011b80c3c00c7563e963b07",
+  "seed": 2026111101,
+  "mask_seed": 2026110712,
+  "canvas": 256,
+  "mask_token_id": 126336,
+  "eos_token_id": 126081,
+  "eot_token_id": 126348,
+  "stop_token_ids": [
+    126081,
+    126348
+  ],
+  "policy_banned_token_ids": [
+    126336
+  ],
+  "content_banned_token_ids": [
+    126336,
+    126081,
+    126348
+  ],
+  "batch_size": 2,
+  "inference_batch_size": 2,
+  "temperature": 1.0,
+  "loss_temperature": 1.0,
+  "cache_hidden_states": false,
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "target_block_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "attn_out",
+    "ff_proj",
+    "up_proj",
+    "ff_out"
+  ],
+  "trainable_parameters": 41943040,
+  "learning_rate": 3e-06,
+  "weight_decay": 0.01,
+  "gradient_clip": 1.0,
+  "max_updates": 600,
+  "effective_batch_size": 4,
+  "microbatch_size": 1,
+  "warmup_updates": 30,
+  "checkpoint_every_updates": 15,
+  "validation_updates": [
+    0,
+    150,
+    300,
+    450,
+    600
+  ],
+  "source_dataset": "llada-trip-corrected-corpus-1",
+  "objective": "Mean same-position CE at14 scaffold content anchors +terminal EOS, plus0.2 times mean CE over all other reference content positions; exclude EOS and padding from auxiliary loss. One full prompt+256MASK forward.",
+  "official_test_performed": false,
+  "initial_adapter_sha256": "1603c7c632dc6b37a0443c50c25dae03271dee0de04d2632515145c90a7c5827",
+  "selected_update": 600,
+  "selection": "Fixed update600 primary endpoint; no score-based checkpoint or seed selection.",
+  "completion_adapter": "immutable checkpoint600 copy",
+  "completion_semantics": "One raw-T1 pass before first visible EOS/EOT, or full256 when none; no gold boundary.",
+  "expected_cases": 360,
+  "expected_city_counts": [
+    72,
+    144,
+    144
+  ],
+  "train_cases": 265,
+  "development_cases": 95,
+  "memorization": {
+    "max_updates": 100,
+    "check_every": 10,
+    "effective_batch_size": 6,
+    "pass_rule": "All6 entire15-token scaffolds raw-argmax exact; reset weights optimizer and RNG to checkpoint600 before main fit."
+  },
+  "selector_training_performed": false,
+  "external_validation_performed": false,
+  "initial_learning_rate": 1e-06,
+  "final_learning_rate": 1e-06,
+  "old_development_cases": 15,
+  "new_development_cases": 80,
+  "prior280_control_sha256": "5326cd9ab7ac3636db9275a65529c6f7337d547c396357cfa70ef509d97acd9d",
+  "primary_endpoint": 600,
+  "memorization_learning_rate": 1e-05,
+  "training_initialization": "Original native checkpoint600; fresh optimizer and RNG, not a continuation of scaffold280.",
+  "learning_rate_schedule": "Updates1..30 linearly1e-6 to3e-6; then cosine decay to1e-6 at600.",
+  "auxiliary_content_weight": 0.2,
+  "auxiliary_chunk_size": 32,
+  "matched_scaffold_arm": "llada-trip-scaffold-token-sft-265-600-seeda-2"
+}

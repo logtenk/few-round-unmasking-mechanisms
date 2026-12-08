@@ -1,0 +1,138 @@
+{
+  "name": "llada-trip-uniform-allmask-265-1200-seeda-1",
+  "base_model": "GSAI-ML/LLaDA-8B-Instruct",
+  "base_revision": "08b83a6feb34df1a6011b80c3c00c7563e963b07",
+  "seed": 2026111101,
+  "mask_seed": 2026110712,
+  "canvas": 256,
+  "mask_token_id": 126336,
+  "eos_token_id": 126081,
+  "eot_token_id": 126348,
+  "stop_token_ids": [
+    126081,
+    126348
+  ],
+  "policy_banned_token_ids": [
+    126336
+  ],
+  "content_banned_token_ids": [
+    126336,
+    126081,
+    126348
+  ],
+  "batch_size": 2,
+  "inference_batch_size": 2,
+  "temperature": 1.0,
+  "loss_temperature": 1.0,
+  "cache_hidden_states": false,
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "target_block_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "attn_out",
+    "ff_proj",
+    "up_proj",
+    "ff_out"
+  ],
+  "trainable_parameters": 41943040,
+  "learning_rate": 3e-06,
+  "weight_decay": 0.01,
+  "gradient_clip": 1.0,
+  "max_updates": 1200,
+  "effective_batch_size": 4,
+  "microbatch_size": 1,
+  "warmup_updates": 30,
+  "checkpoint_every_updates": 50,
+  "validation_updates": [
+    0,
+    300,
+    600,
+    900,
+    1200
+  ],
+  "source_dataset": "llada-trip-corrected-corpus-1",
+  "objective": "1.2 times mean same-position CE over every reference answer content token plus one terminal EOS. Uniform token weights; no padding or prompt loss; full prompt plus256MASK input.",
+  "official_test_performed": false,
+  "initial_adapter_sha256": "1603c7c632dc6b37a0443c50c25dae03271dee0de04d2632515145c90a7c5827",
+  "selected_update": 1200,
+  "selection": "Fixed endpoint1200; diagnostics do not select checkpoints.",
+  "expected_cases": 360,
+  "expected_city_counts": [
+    72,
+    144,
+    144
+  ],
+  "train_cases": 265,
+  "development_cases": 95,
+  "selector_training_performed": false,
+  "external_validation_performed": false,
+  "initial_learning_rate": 1e-06,
+  "final_learning_rate": 1e-06,
+  "old_development_cases": 15,
+  "new_development_cases": 80,
+  "primary_endpoint": 600,
+  "training_initialization": "Fresh copy of original native600, fresh AdamW and Seed A RNG; no previous adaptation weights or optimizer state.",
+  "learning_rate_schedule": "Exact saved scaffold+content Seed A sequence:1e-6 to3e-6 warmup1..30; cosine to1e-6 at600; ramp601..620 from1e-6 to3e-6; hold through1200.",
+  "matched_scaffold_arm": "llada-trip-scaffold-token-sft-265-600-seeda-2",
+  "native_adapter_directory": "inputs/native600",
+  "content_adapter_directory": "inputs/content1200",
+  "native_adapter_sha256": "1603c7c632dc6b37a0443c50c25dae03271dee0de04d2632515145c90a7c5827",
+  "content_adapter_sha256": "88df729eec95c730b2e233b06cb741a402cba46f1dbabe9abe45809d79ade765",
+  "remote_source_run": "llada-trip-scaffold-token-content-265-1200-seeda-1",
+  "loss_scale": 1.2,
+  "loss_chunk_size": 32,
+  "retain_optimizer_updates": [
+    300,
+    600,
+    900,
+    1200
+  ],
+  "budgets": [
+    2,
+    4,
+    8,
+    12,
+    18,
+    64
+  ],
+  "native_options": [
+    {
+      "name": "global2",
+      "rounds": 2,
+      "block_length": 256
+    },
+    {
+      "name": "global4",
+      "rounds": 4,
+      "block_length": 256
+    },
+    {
+      "name": "global8",
+      "rounds": 8,
+      "block_length": 256
+    },
+    {
+      "name": "global12",
+      "rounds": 12,
+      "block_length": 256
+    },
+    {
+      "name": "global18",
+      "rounds": 18,
+      "block_length": 256
+    },
+    {
+      "name": "global64",
+      "rounds": 64,
+      "block_length": 256
+    }
+  ],
+  "expected_responses": 900,
+  "expected_reused": 1800,
+  "expected_reproduction": 36,
+  "validation_note": "Same150 native validation cases; previously used for native checkpoint selection, not an untouched test.",
+  "auxiliary_content_weight": null
+}

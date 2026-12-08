@@ -1,0 +1,74 @@
+{
+  "outcome": "log1p(directed pair KL)",
+  "n": 171760,
+  "case_clusters": 24,
+  "rank": 36,
+  "terms": [
+    {
+      "name": "intercept",
+      "coefficient": 0.7315556215974267,
+      "cluster_se": 0.349340712225431
+    },
+    {
+      "name": "log_distance",
+      "coefficient": -0.007995287748490537,
+      "cluster_se": 0.0033583391889549768
+    },
+    {
+      "name": "source_entropy",
+      "coefficient": 0.04037442155541361,
+      "cluster_se": 0.11111568508844677
+    },
+    {
+      "name": "target_entropy",
+      "coefficient": 0.11217721490726974,
+      "cluster_se": 0.06959655124863902
+    },
+    {
+      "name": "source_confidence",
+      "coefficient": -0.24832689691190432,
+      "cluster_se": 0.34003753604923415
+    },
+    {
+      "name": "target_confidence",
+      "coefficient": -0.41906682596618,
+      "cluster_se": 0.1405884883515152
+    },
+    {
+      "name": "model:content1200",
+      "coefficient": 0.03936558349126012,
+      "cluster_se": 0.007097244991377685
+    },
+    {
+      "name": "model:uniform1200",
+      "coefficient": 0.040652338180781844,
+      "cluster_se": 0.009957222115256075
+    },
+    {
+      "name": "model:scaffoldonly1200",
+      "coefficient": 0.0373034511090151,
+      "cluster_se": 0.0075749476330903825
+    },
+    {
+      "name": "state:random14_gold",
+      "coefficient": -0.08363466288424493,
+      "cluster_se": 0.024053561854387565
+    },
+    {
+      "name": "state:spaced14_gold",
+      "coefficient": -0.08399115852540405,
+      "cluster_se": 0.024264556569752984
+    },
+    {
+      "name": "state:scaffold14_gold",
+      "coefficient": -0.08247634527492548,
+      "cluster_se": 0.024081255201651768
+    },
+    {
+      "name": "state:scaffold15_gold_eos",
+      "coefficient": -0.08279675682848547,
+      "cluster_se": 0.02411373495431657
+    }
+  ],
+  "interpretation": "Exploratory conditional associations with case fixed effects; not causal, not a selector, only24 independent case clusters. Shared-state model effects control entropy/confidence and log distance."
+}

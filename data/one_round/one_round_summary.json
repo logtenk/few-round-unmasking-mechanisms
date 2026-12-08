@@ -1,0 +1,29 @@
+{
+  "n": 360,
+  "exact": 360,
+  "published_correct": 360,
+  "reference_audit_correct": 360,
+  "construction_verified": 332,
+  "no_construction_witness": 28,
+  "by_city": [
+    {
+      "cities": 3,
+      "n": 72,
+      "exact": 72,
+      "construction_verified": 71
+    },
+    {
+      "cities": 4,
+      "n": 144,
+      "exact": 144,
+      "construction_verified": 141
+    },
+    {
+      "cities": 5,
+      "n": 144,
+      "exact": 144,
+      "construction_verified": 120
+    }
+  ],
+  "scope": "One completion forward conditional on the correct 15-token scaffold, including EOS; all360 are native-SFT TRAIN problems. Empirical verification, not a universal theorem or one-round generation from MASK."
+}

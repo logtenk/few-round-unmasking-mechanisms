@@ -1,0 +1,6 @@
+model,task,n,B_minus_A,B_minus_A_ci95_lo,B_minus_A_ci95_hi,B_minus_meanC,B_minus_meanC_ci95_lo,B_minus_meanC_ci95_hi
+dream_void,math,50,0.66,0.52,0.78,0.58,0.44,0.71
+dream_void,trip,50,0.56,0.42,0.7,0.29,0.17,0.41
+llada_base,math,50,0.46,0.32,0.6,0.42,0.29,0.55
+llada_base,trip,50,0.34,0.22,0.48,0.31,0.17,0.45
+llada_native600,trip,50,0.94,0.86,1.0,0.18,0.1,0.27

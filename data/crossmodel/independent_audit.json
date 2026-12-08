@@ -1,0 +1,47 @@
+{
+  "exact": {
+    "dream_void/math/A_allmask": 0,
+    "dream_void/math/B_scaffold": 33,
+    "dream_void/math/C1_random": 4,
+    "dream_void/math/C2_random": 4,
+    "dream_void/trip/A_allmask": 0,
+    "dream_void/trip/B_scaffold": 28,
+    "dream_void/trip/C1_random": 13,
+    "dream_void/trip/C2_random": 14,
+    "llada_base/math/A_allmask": 0,
+    "llada_base/math/B_scaffold": 23,
+    "llada_base/math/C1_random": 2,
+    "llada_base/math/C2_random": 2,
+    "llada_base/trip/A_allmask": 0,
+    "llada_base/trip/B_scaffold": 17,
+    "llada_base/trip/C1_random": 2,
+    "llada_base/trip/C2_random": 1,
+    "llada_native600/trip/A_allmask": 3,
+    "llada_native600/trip/B_scaffold": 50,
+    "llada_native600/trip/C1_random": 39,
+    "llada_native600/trip/C2_random": 43
+  },
+  "math_correct": {
+    "dream_void/math/A_allmask": 0,
+    "dream_void/math/B_scaffold": 46,
+    "dream_void/math/C1_random": 34,
+    "dream_void/math/C2_random": 29,
+    "llada_base/math/A_allmask": 0,
+    "llada_base/math/B_scaffold": 39,
+    "llada_base/math/C1_random": 23,
+    "llada_base/math/C2_random": 24
+  },
+  "states": 1000,
+  "math_disagreements_vs_reported": [
+    {
+      "model": "llada_base",
+      "id": "math-train-fddb1501898a76db",
+      "condition": "C1_random",
+      "mine": 1,
+      "reported": 0,
+      "boxed_extracted": "425",
+      "target": "425"
+    }
+  ],
+  "exact_disagreements_vs_reported": []
+}
